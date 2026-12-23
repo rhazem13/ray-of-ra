@@ -1,0 +1,502 @@
+/* reem-kufi-arabic-500-normal */
+@font-face {
+  font-family: 'Reem Kufi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./reem-kufi-arabic-500-normal-CI8P0nls.woff2) format('woff2'), url(./reem-kufi-arabic-500-normal--Ib79ju3.woff) format('woff');
+}
+/* della-respira-latin-400-normal */
+@font-face {
+  font-family: 'Della Respira';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./della-respira-latin-400-normal-DqkKwoZY.woff2) format('woff2'), url(./della-respira-latin-400-normal-69fUswFV.woff) format('woff');
+}
+/* el-messiri-arabic-500-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./el-messiri-arabic-500-normal-D6j8R5ND.woff2) format('woff2'), url(./el-messiri-arabic-500-normal-CdoJJOcF.woff) format('woff');
+}
+/* el-messiri-arabic-700-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./el-messiri-arabic-700-normal-D9aO7CWn.woff2) format('woff2'), url(./el-messiri-arabic-700-normal-wfXImB6W.woff) format('woff');
+}
+/* el-messiri-latin-500-normal */
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./el-messiri-latin-500-normal-lZI9Gh56.woff2) format('woff2'), url(./el-messiri-latin-500-normal-CHe1spty.woff) format('woff');
+}
+@property --f { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  --ink: #0f0a06;
+  --basalt: #1d150e;
+  --lime: #f3e6c6;
+  --sand: #cdb98f;
+  --gold: #c8913a;
+  --thread: #c8913a8c;
+  --sun: #ffcf6e;
+  --faience: #4f9a8c;
+  --carnelian: #a94a2c;
+  /* Latin and digits come from Della Respira; Arabic falls through to the next family */
+  --logo: "Della Respira", "Reem Kufi", serif;
+  --display: "Della Respira", "El Messiri", serif;
+  --text: "El Messiri", "Reem Kufi", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --pad: clamp(12px, 2.2vmin, 28px);
+  --pt: max(var(--pad), env(safe-area-inset-top));
+  --pb: max(var(--pad), env(safe-area-inset-bottom));
+  --pl: max(var(--pad), env(safe-area-inset-left));
+  --pr: max(var(--pad), env(safe-area-inset-right));
+  /* the disc of the title emblem; the sun of the loader (index.html) lands here */
+  --sun-d: clamp(34px, min(11vw, 11.500svh), 104px);
+  --sun-y: calc(max(27svh, var(--pt) + 104px));
+  --stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .62 0 0 0 0 .4 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* ---- the sun disc: title emblem, progress pips and stars are all this ---- */
+.disc {
+  display: inline-block; flex: none; position: relative; overflow: hidden;
+  width: var(--d, 14px); aspect-ratio: 1; border-radius: 50%;
+  background: #0b0704; box-shadow: 0 0 0 1.500px var(--gold);
+  transition: box-shadow .4s;
+}
+.disc::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff1c4, var(--sun) 45%, #e59a2f);
+  transform: translateY(calc((1 - var(--f)) * 102%)); transition: transform .55s var(--ease);
+}
+.disc.on { --f: 1; box-shadow: 0 0 0 1.500px var(--gold), 0 0 calc(var(--d, 14px) * .8) #ffb84a80; }
+
+/* ---- frame ---- */
+#ui {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  overflow: hidden; overflow: clip; /* clip: nothing (focus, find in page) can scroll the interface sideways */
+  font: 500 16px/1.500 var(--text); color: var(--lime);
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#ui h1, #ui h2, #ui p, #ui ol { margin: 0; padding: 0; font-weight: inherit; }
+#ui h2 { font-family: var(--display); }
+#ui h1 { font-family: var(--logo); }
+#ui [tabindex="-1"]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#ui svg { fill: none; stroke: currentColor; stroke-width: 1.600; stroke-linecap: round; stroke-linejoin: round; }
+
+#ui button {
+  pointer-events: auto; appearance: none; border: 0; margin: 0; padding: 0; background: none;
+  font: inherit; color: inherit; cursor: pointer; min-width: 44px; min-height: 44px; touch-action: manipulation;
+}
+#ui button:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+#ui button:disabled { cursor: default; }
+
+.ico {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 22px;
+  color: var(--sand); text-shadow: 0 1px 3px var(--ink); transition: color .2s, background .2s;
+}
+.ico svg { width: 24px; height: 24px; flex: none; filter: drop-shadow(0 1px 2px var(--ink)); }
+#ui .ico.wide { padding-inline: 12px 14px; }
+.ico:disabled { opacity: .38; }
+.ico .off, .ico.muted .on { display: none; }
+.ico.muted .off { display: inline; }
+#ui .ico.lang { font-size: 17px; }
+
+/* a cartouche: the rope ring with its closing bar, which held the names of kings */
+#ui .cartouche {
+  position: relative; min-height: 54px; min-width: 168px; margin-inline-end: 9px; padding: 0 34px;
+  border-radius: 27px; background: linear-gradient(#ffdc8b, #e9a63f); color: #2a1705;
+  font: 24px/1 var(--display); box-shadow: inset 0 0 0 3px #ffdc8b, inset 0 0 0 4.500px #8a5516, 0 6px 24px #0008;
+  transition: filter .2s, transform .2s var(--ease);
+}
+.cartouche::after {
+  content: ""; position: absolute; inset-block: 3px; inset-inline-end: -9px; width: 5px; border-radius: 2px;
+  background: linear-gradient(#ffdc8b, #e9a63f);
+}
+.cartouche span { display: block; padding-top: .08em; }
+[lang=ar] .cartouche span { padding: 0 0 .12em; }
+[lang=ar] #ui :is(h2, .cartouche) { font-weight: 700; }
+/* the focus ring goes around the bar as well */
+#ui .cartouche:focus-visible { outline: none; }
+.cartouche:focus-visible::before { content: ""; position: absolute; inset-block: -6px; inset-inline: -6px -15px; border: 2px solid var(--lime); border-radius: 33px; }
+#ui .cartouche:active { transform: translateY(1px); }
+
+#ui .plain { padding: 0 16px; font-size: 18px; color: var(--sand); text-shadow: 0 1px 3px var(--ink); transition: color .2s; }
+.plain { text-decoration: underline var(--thread) 1px; text-underline-offset: 7px; }
+@media (hover: hover) {
+  .ico:not(:disabled):hover, #ui .plain:hover { color: var(--sun); }
+  .cartouche:hover { filter: brightness(1.080); }
+}
+
+.controls {
+  position: absolute; z-index: 2; top: calc(var(--pt) - 6px); inset-inline-end: calc(var(--pr) - 6px);
+  display: flex;
+}
+[dir=rtl] .controls { inset-inline-end: calc(var(--pl) - 6px); }
+[data-screen=title] .controls [data-a=how] { display: none; }
+
+/* ---- title ---- */
+/* visibility lags only on the way out: focus can land on a screen the moment it is shown */
+/* The title waits for the sun of the loader: it lands, the wings open out of it, then the words. */
+#ui:not(.ready) :is(.controls, .emblem .disc, .title > :not(.emblem)) { opacity: 0; }
+#ui:not(.ready) .title > :not(.emblem) { transform: translateY(14px); }
+.ready .controls { transition: opacity .6s .8s; }
+.ready .emblem .disc { transition: opacity .2s .35s; }
+.ready .title > :not(.emblem) { transition: opacity .7s var(--in, .5s), transform .9s var(--in, .5s) var(--ease); }
+.title .other { --in: .65s; } .title .tag { --in: .75s; } .title .go { --in: .9s; }
+
+.title, .hud, .win, .toast { transition: opacity .4s, transform .5s var(--ease); }
+[data-screen]:not([data-screen=title]) .title, [data-screen=title] .hud, [data-screen=finale] :is(.hud, .controls), .win[hidden], .toast:not(.show) { transition: opacity .4s, visibility .4s, transform .5s var(--ease); }
+[data-screen]:not([data-screen=title]) .title, [data-screen=title] .hud, [data-screen=finale] :is(.hud, .controls) { opacity: 0; visibility: hidden; }
+
+.title {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  padding: calc(var(--sun-y) - var(--sun-d) * .6) var(--pad) var(--pb); text-align: center;
+  background:
+    radial-gradient(ellipse 62vmax 46vmax at 50% 40%, #0f0a06c4, #0f0a0670 55%, #0f0a0600),
+    linear-gradient(#0f0a0699, #0f0a0600 40%, #0f0a0680);
+}
+.emblem { position: relative; height: calc(var(--sun-d) * 1.500); width: 100%; flex: none; }
+.emblem .disc {
+  --d: var(--sun-d); position: absolute; left: 50%; top: calc(var(--sun-d) * .6); translate: -50% -50%;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 7px var(--ink), 0 0 0 8px var(--thread), 0 0 90px 12px #ffb84a66;
+}
+/* each wing is 340 units wide and drawn from the centre of the disc (68 units) */
+.wing { position: absolute; top: calc(var(--sun-d) * .6); width: calc(var(--sun-d) * 3.800); translate: 0 -38.750%; overflow: visible; }
+.wing.r { left: 50%; transform-origin: 8.800% 38.750%; } .wing.l { right: 50%; transform-origin: 91.200% 38.750%; }
+#ui .wing path { stroke: #d9a24b; stroke-width: 1.300; }
+.f1 { fill: #1a110a; } .f2 { fill: #3a2410; } .f3 { fill: #1f4a45; } .f4 { fill: #6d2c1a; } .f5 { fill: #b07a2c; }
+#ui .wing .bone { fill: #e9b557; stroke: #6b4312; stroke-width: 1; }
+#ui:not(.ready) .wing { transform: scale(.05, .6); opacity: 0; will-change: transform, opacity; }
+.ready .wing { transition: transform 1.100s .35s var(--ease), opacity .3s .35s; }
+
+#ui .title h1 {
+  font-size: clamp(54px, min(17vw, 15svh), 128px); line-height: 1.050; margin-top: calc(var(--sun-d) * .16);
+  color: var(--lime); background: linear-gradient(#fff2cd 15%, #f0be62 80%); background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #4a2a0c) drop-shadow(0 8px 18px #000a);
+}
+[lang=ar] #ui .title h1 { line-height: 1.350; }
+[lang=ar] #ui .title .other { margin-top: 2px !important; }
+.other { margin-top: 10px !important; font: 22px/1.300 var(--logo); color: #e6b566; }
+#ui .tag { max-width: 30em; margin: 14px 0 26px; font-size: 18px; color: var(--lime); text-wrap: balance; }
+#ui .title .plain { color: var(--lime); text-shadow: 0 1px 3px var(--ink), 0 0 12px var(--ink), 0 0 12px var(--ink); }
+.go { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.links { display: flex; }
+
+/* ---- in game ---- */
+.hud::before, .hud::after { content: ""; position: absolute; inset-inline: 0; height: 110px; z-index: -1; }
+.hud { position: absolute; inset: 0; }
+.hud::before { top: 0; background: linear-gradient(#0f0a06b3, #0f0a0600); }
+.hud::after { bottom: 0; background: linear-gradient(#0f0a0600, #0f0a06b3); }
+
+/* the name of the level, and under it the way from dawn to night: one door for each level */
+#ui .where {
+  position: absolute; top: calc(var(--pt) - 5px); inset-inline-start: calc(var(--pl) - 6px); padding: 0 6px; border-radius: 4px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 13px; text-align: start; text-shadow: 0 1px 4px var(--ink);
+}
+[dir=rtl] #ui .where { inset-inline-start: calc(var(--pr) - 6px); }
+.name { font: 23px/1.200 var(--display); white-space: nowrap; }
+[lang=ar] .name { font-weight: 700; }
+.row { display: flex; align-items: center; gap: 12px; }
+.count { font-size: 15px; line-height: 1; color: var(--sand); white-space: nowrap; }
+.count b { font-weight: 500; color: var(--lime); }
+.path { --w: 11px; --gap: 5px; --dir: 1; position: relative; display: flex; gap: var(--gap); align-items: flex-end; height: 15px; }
+[dir=rtl] .path { --dir: -1; }
+.path i { position: relative; width: var(--w); height: calc(var(--w) * 1.350); border-radius: var(--w) var(--w) 1px 1px; background: #0f0a06; box-shadow: 0 0 0 1px #cdb98fb3; overflow: hidden; transition: box-shadow .4s; }
+.path i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--lit), #fff1c4 160%); opacity: 0; transition: opacity .6s; }
+.path .dawn { --lit: #f0986a; } .path .noon { --lit: #ffcf5e; } .path .dusk { --lit: #e0602f; } .path .night { --lit: #7fa3e6; }
+.path i.lit { box-shadow: 0 0 0 1px var(--gold); }
+.path i.lit::after { opacity: 1; }
+.path i.here { box-shadow: 0 0 0 1.500px var(--lime), 0 0 9px 1px #ffcf6e99; }
+.path b {
+  position: absolute; left: 0; top: -8px; width: 7px; height: 7px; margin-left: calc((var(--w) - 7px) / 2); border-radius: 50%; background: var(--sun); box-shadow: 0 0 7px 1px #ffb84acc;
+  transform: translateX(calc(var(--at, 0) * (var(--w) + var(--gap)) * var(--dir))); transition: transform 1s cubic-bezier(.5, 0, .2, 1);
+}
+[dir=rtl] .path b { left: auto; right: 0; margin: 0 calc((var(--w) - 7px) / 2) 0 0; }
+
+.pips { --d: 16px; position: absolute; top: calc(var(--pt) + 8px); left: 50%; translate: -50%; display: flex; gap: 14px; }
+.pips::before { content: ""; position: absolute; inset: 50% -16px auto; height: 1px; background: linear-gradient(90deg, #0000, var(--thread) 20% 80%, #0000); }
+
+.moves { position: absolute; bottom: var(--pb); inset-inline-start: var(--pl); line-height: 1.250; text-shadow: 0 1px 4px var(--ink); }
+[dir=rtl] .moves { inset-inline-start: var(--pr); }
+.moves .n { display: inline-block; font: 30px/1 var(--display); margin-inline-start: 4px; }
+.moves .par { font-size: 15px; color: var(--sand); }
+.moves b { font-weight: 500; }
+.tools { position: absolute; bottom: calc(var(--pb) - 4px); inset-inline-end: calc(var(--pr) - 8px); display: flex; gap: 4px; }
+[dir=rtl] .tools { inset-inline-end: calc(var(--pl) - 8px); }
+.moves, .tools { transition: opacity .3s, visibility .3s; }
+[data-screen=win] :is(.moves, .tools) { opacity: 0; visibility: hidden; }
+
+/* ---- stone slabs ---- */
+.slab { background: var(--basalt) var(--stone); color: var(--lime); box-shadow: inset 0 0 0 1px #000, inset 0 0 0 5px var(--basalt), inset 0 0 0 6px var(--thread), 0 18px 60px #000b; }
+.toast {
+  position: absolute; bottom: calc(var(--pb) + 2px); left: 50%; width: max-content; max-width: min(560px, 100vw - 470px);
+  translate: -50%; transform: translateY(10px); opacity: 0; visibility: hidden;
+  padding: 9px 20px 10px !important; background: #1d150eeb; box-shadow: 0 0 0 1px var(--thread), 0 6px 24px #0008; border-radius: 3px;
+  text-align: center; font-size: 17px; line-height: 1.400; text-wrap: pretty;
+}
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+
+/* cavetto cornice: the painted, flaring crown of an Egyptian doorway */
+.slab.win::before, dialog.slab header::before {
+  content: ""; position: absolute; left: -10px; right: -10px; bottom: 100%; height: 16px;
+  background:
+    linear-gradient(#c8913a 0 1.500px, #0000 1.500px 13.500px, #d9a24b 13.500px),
+    linear-gradient(#0f0a0633, #0f0a06a6 70%, #0f0a0633),
+    repeating-linear-gradient(90deg, #a87a37 0 1px, #28574f 1px 7px, #a87a37 7px 8px, #28574f 8px 14px, #a87a37 14px 15px, #6d2f1e 15px 21px);
+  background-position: 50% 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 30%, calc(100% - 10px) 100%, 10px 100%, 3px 30%);
+}
+
+.win {
+  position: absolute; bottom: calc(var(--pb) + 4px); left: 0; right: 0; margin-inline: auto; width: min(860px, 100% - 2 * var(--pad) - 20px);
+  display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding: 20px 26px;
+  pointer-events: auto; opacity: 0; visibility: hidden; transform: translateY(40px);
+}
+[data-screen=win] .win { opacity: 1; visibility: visible; transform: none; }
+.tally { display: flex; flex-direction: column; align-items: center; gap: 17px; }
+.win .path { --w: 11px; --gap: 6px; }
+.stars { --d: 38px; display: flex; gap: 14px; }
+.stars .disc:nth-child(2) { translate: 0 -6px; }
+.said { min-width: 0; }
+#ui .win h2 { font-size: 28px; line-height: 1.250; margin-bottom: 3px; text-wrap: balance; }
+.said p { color: var(--sand); font-size: 17px; line-height: 1.400; text-wrap: balance; white-space: pre-line; }
+.acts { display: flex; align-items: center; gap: 6px; }
+#ui .win .cartouche { min-width: 0; font-size: 21px; padding: 0 26px; white-space: nowrap; }
+#ui .win .plain { white-space: nowrap; }
+
+/* ---- dialogs ---- */
+dialog.slab {
+  pointer-events: auto; border: 0; padding: 22px 26px 26px; margin: auto; overflow: visible;
+  width: min(620px, 100vw - 2 * var(--pad) - 20px); max-width: none; max-height: none;
+}
+dialog.slab[open] { animation: rise .4s var(--ease); }
+dialog.slab::backdrop { background: #0f0a06cc; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+dialog.slab header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+#ui dialog.slab header h2 { font-size: 30px; line-height: 1.300; }
+#ui dialog.slab header .plain { margin-inline-end: -16px; }
+
+/* ---- how to play ---- */
+dialog.intro { width: min(900px, 100vw - 2 * var(--pad) - 20px); text-align: center; }
+dialog.intro header { justify-content: center; }
+.intro ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.art { width: min(100%, 270px); aspect-ratio: 1; margin: 0 auto 12px; border-radius: 50% 50% 3px 3px; overflow: hidden; box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--gold); }
+#ui .art svg { display: block; width: 100%; height: 100%; stroke: none; }
+.intro li p { font-size: 19px; line-height: 1.350; text-wrap: balance; }
+#ui .intro .cartouche { margin-top: 20px; }
+
+/* 1: two taps, one step each, then a drag back. The beam turns twice as far as the mirror. */
+.t-mirror { animation: t-mirror 5.600s infinite; } .t-beam { animation: t-beam 5.600s infinite; }
+.t-ring { animation: t-ring 5.600s infinite; opacity: 0; }
+.t-arc { animation: t-arc 5.600s infinite; } .t-up { animation: t-up 5.600s infinite; } .t-hand { animation: t-hand 5.600s infinite; }
+@keyframes t-mirror { 0%, 13% { transform: rotate(-67.500deg); animation-timing-function: var(--ease); } 21%, 32% { transform: rotate(-45deg); animation-timing-function: var(--ease); } 40%, 56% { transform: rotate(-22.500deg); animation-timing-function: ease-in-out; } 82%, 100% { transform: rotate(-67.500deg); } }
+@keyframes t-beam { 0%, 13% { transform: rotate(-135deg); animation-timing-function: var(--ease); } 21%, 32% { transform: rotate(-90deg); animation-timing-function: var(--ease); } 40%, 56% { transform: rotate(-45deg); animation-timing-function: ease-in-out; } 82%, 100% { transform: rotate(-135deg); } }
+@keyframes t-arc { 0%, 44% { transform: rotate(0deg); } 52%, 56% { transform: rotate(25deg); animation-timing-function: ease-in-out; } 82%, 90% { transform: rotate(-20deg); } 100% { transform: rotate(0deg); } }
+@keyframes t-up { 0%, 44% { transform: rotate(0deg); } 52%, 56% { transform: rotate(-25deg); animation-timing-function: ease-in-out; } 82%, 90% { transform: rotate(20deg); } 100% { transform: rotate(0deg); } }
+@keyframes t-hand { 0%, 7% { transform: translateY(9px); } 12%, 15% { transform: translateY(0) scale(.93); } 21%, 26% { transform: translateY(9px); } 31%, 34% { transform: translateY(0) scale(.93); } 40%, 50% { transform: translateY(9px); } 55%, 83% { transform: translateY(0) scale(.93); } 90%, 100% { transform: translateY(9px); } }
+@keyframes t-ring { 0%, 11% { opacity: 0; transform: scale(.5); } 13% { opacity: .9; } 23% { opacity: 0; transform: scale(1.700); } 23.100%, 30% { opacity: 0; transform: scale(.5); } 32% { opacity: .9; } 42%, 100% { opacity: 0; transform: scale(1.700); } }
+
+/* 2: the beam reaches both discs, the stone door goes up */
+.leaf { transform: translateY(-60px); animation: leaf 5s infinite; } .spill { animation: spill 5s infinite; }
+.l-in { animation: l-in 5s infinite; } .l-up { animation: l-up 5s infinite; } .l-a { animation: l-a 5s infinite; } .l-b { animation: l-b 5s infinite; }
+@keyframes l-in { 0% { transform: scaleX(0); opacity: 1; animation-timing-function: linear; } 9% { transform: scaleX(.374); animation-timing-function: linear; } 20%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes l-up { 0%, 9% { transform: scaleX(0); opacity: 1; animation-timing-function: linear; } 19%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes l-a { 0%, 18% { opacity: 0; } 24%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes l-b { 0%, 20% { opacity: 0; } 26%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes leaf { 0%, 34% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 60%, 92% { transform: translateY(-60px); } 100% { transform: none; } }
+@keyframes spill { 0%, 38% { opacity: 0; } 60%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+
+/* 3: light on the cobra turns her red; one turn of the mirror sends it to the disc */
+.g-mirror { animation: g-mirror 5.200s infinite; } .g-beam { animation: g-beam 5.200s infinite; } .g-red { opacity: 0; animation: g-red 5.200s infinite; }
+.g-snake { animation: g-snake 5.200s infinite; } .g-sun { animation: g-sun 5.200s infinite; }
+@keyframes g-mirror { 0%, 40% { transform: rotate(-22.500deg); animation-timing-function: var(--ease); } 50%, 92% { transform: rotate(-45deg); } 100% { transform: rotate(-22.500deg); } }
+@keyframes g-beam { 0%, 40% { transform: rotate(-45deg); animation-timing-function: var(--ease); } 50%, 92% { transform: rotate(-90deg); } 100% { transform: rotate(-45deg); } }
+@keyframes g-red { 0%, 4% { opacity: .5; } 9% { opacity: 1; } 18% { opacity: .45; } 27% { opacity: 1; } 40% { opacity: .8; } 45%, 97% { opacity: 0; } 100% { opacity: .5; } }
+@keyframes g-snake { 0%, 4%, 14%, 40%, 100% { transform: none; } 6%, 10% { transform: translateX(-2.500px); } 8%, 12% { transform: translateX(2.500px); } }
+@keyframes g-sun { 0%, 43% { opacity: 0; } 50%, 91% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* ---- level select ---- */
+.levels ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#ui .stela {
+  position: relative; width: 100%; height: 138px; border-radius: 70px 70px 3px 3px; padding-top: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: #0f0a06 var(--stone); box-shadow: inset 0 0 0 1px var(--thread), inset 0 3px 10px #000; color: var(--lime); transition: background-color .2s, box-shadow .2s;
+}
+.stela b { font: 40px/1 var(--display); }
+.stela span { --d: 13px; display: flex; gap: 8px; }
+.stela .disc:not(.on) { box-shadow: 0 0 0 1px var(--thread); }
+.stela[aria-current] { box-shadow: inset 0 0 0 2px var(--sun), inset 0 0 0 5px #0f0a06, inset 0 0 0 6px var(--thread) !important; }
+#ui .stela:disabled { color: #927f5d; }
+.stela svg { width: 22px; height: 22px; margin-block: -5px; }
+@media (hover: hover) { .stela:not(:disabled):hover { background-color: #33220f !important; } }
+/* the ending, once every door has opened: a lintel with the sky of that morning */
+.levels .last { grid-column: 1 / -1; }
+#ui .last .stela {
+  height: 58px; padding: 0; border-radius: 3px; font: 24px/1 var(--display); text-shadow: 0 1px 3px #160b1a, 0 0 10px #160b1a;
+  background: var(--stone), linear-gradient(90deg, #17183a, #4a2a4a 38%, #a9502f 72%, #e9a548);
+}
+[dir=rtl] #ui .last .stela { background: var(--stone), linear-gradient(-90deg, #17183a, #4a2a4a 38%, #a9502f 72%, #e9a548); }
+[lang=ar] #ui .last .stela { font-weight: 700; padding-bottom: 4px; }
+
+/* ---- the ending: words over the sky, which goes from night to full gold behind them ---- */
+.fin { --dir: 1; --sun-d: clamp(24px, min(7.500vw, 7.500svh), 62px); position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+[dir=rtl] .fin { --dir: -1; }
+[data-screen=finale] .fin { visibility: visible; opacity: 1; }
+.card {
+  position: absolute; inset: var(--pt) var(--pr) auto var(--pl); height: 56svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; opacity: 0; transition: opacity 1.800s ease-in-out; color: #fff3d6; text-shadow: 0 1px 2px #1c0a05cc, 0 0 10px #1c0a05b3, 0 0 26px #1c0a0580;
+}
+/* by the time the small lines come the sky is bright (the sun is up at 25 s): dark ink, with a light halo for the cliff behind them */
+#ui .card .fade { color: #2e1208; text-shadow: 0 0 2px #fff3d6cc, 0 0 8px #fff3d6b3, 0 0 18px #fff3d680; }
+.fin .on { opacity: 1; }
+.card.on { transition-duration: .8s; }
+/* the light runs along the line: the box with the soft edge moves in, its content moves back by as much and so stands still */
+#ui .drawn { --soft: 1.100em; position: relative; font-family: var(--logo); font-weight: 500; white-space: nowrap; color: #ffe3a6; }
+.edge { display: block; margin: -.6em calc(var(--soft) * -1); mask-image: linear-gradient(calc(90deg * var(--dir)), #000 calc(100% - var(--soft)), #0000); }
+.hold { display: grid; padding: .6em var(--soft); }
+.hold > * { grid-area: 1 / 1; position: relative; }
+.shade { color: #2a0f06; -webkit-text-stroke: .035em #2a0f06; text-shadow: 0 .02em .04em #1c0a05, 0 0 .14em #1c0a05b3, 0 0 .45em #1c0a0580; }
+.glow { opacity: .4; text-shadow: 0 0 .1em #ffd98a, 0 0 .3em #ffb84a, 0 0 .55em #ff9d2e; }
+.gold { margin: -.4em 0; padding: .4em 0; background: linear-gradient(#fffaf0 32%, #ffe0a0 68%); background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+.spark {
+  position: absolute; inset: -.3em calc(var(--soft) * -1); opacity: 0;
+  background: radial-gradient(circle .6em at calc(50% + (50% - var(--soft) * .6) * var(--dir)) 50%, #fffdf2, #ffe2a0d9 9%, #ffc05a66 26%, #ffb84a26 55%, #ffb84a00);
+}
+.on:not(.now) > .drawn :is(.edge, .hold, .glow), .on:not(.now) > .drawn .spark { --run: var(--dur) cubic-bezier(.45, .05, .4, 1) var(--in, 0s) backwards; will-change: transform, opacity; }
+.on:not(.now) > .drawn .edge { animation: edge var(--run); }
+.on:not(.now) > .drawn .hold { animation: hold var(--run); }
+.on:not(.now) > .drawn .spark { animation: edge var(--run), spark var(--run); }
+.on:not(.now) > .drawn .glow { animation: glow calc(var(--dur) * 1.700) ease-in-out var(--in, 0s) backwards; }
+.on:not(.now) > .fade { animation: come 2.200s ease-in-out var(--in, 0s) backwards; }
+@keyframes edge { from { transform: translateX(calc(-100% * var(--dir))); } }
+@keyframes hold { from { transform: translateX(calc(100% * var(--dir))); } }
+@keyframes spark { 0% { opacity: 0; } 14%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes glow { 0%, 55% { opacity: 1; } }
+@keyframes come { from { opacity: 0; } }
+
+.card[data-from=title] { --dur: 2.600s; }
+.fin .drawn { font-size: clamp(54px, min(16vw, 19svh), 172px); line-height: 1.150; }
+.fin .emblem { height: calc(var(--sun-d) * 1.250); }
+/* only the wings: the sun itself is coming up behind them */
+.fin .wing { transform: scale(.05, .6); opacity: 0; }
+.fin .wing.r { translate: -9% -38.750%; } .fin .wing.l { translate: 9% -38.750%; }
+.fin .on .wing { transform: none; opacity: 1; transition: transform 2.600s var(--ease), opacity .8s; }
+#ui .demo { margin-top: clamp(4px, 1.4svh, 14px); font: clamp(22px, 4.600svh, 44px)/1.300 var(--display); letter-spacing: .3em; margin-inline-end: -.3em; color: #fff3d6; text-shadow: 0 1px 2px #2a0f06, 0 0 10px #2a0f0699, 0 0 24px #2a0f0680; opacity: 0; transition: opacity 2.200s ease-in-out; }
+[lang=ar] #ui .demo { letter-spacing: 0; margin-inline-end: 0; font-weight: 700; }
+#ui .demo.on { opacity: 1; animation: none; }
+/* who made it: small, at the bottom right in both languages */
+#ui .sign { position: absolute; right: var(--pr); bottom: var(--pb); font: 16px/1.300 var(--display); color: #fff3d6; text-shadow: 0 1px 2px #1c0a05, 0 0 8px #1c0a05cc, 0 0 18px #1c0a0599; opacity: 0; transition: opacity 2.200s ease-in-out; }
+.sign b { font-weight: inherit; }
+#ui .sign.on { opacity: 1; }
+#ui .thanks { margin-top: clamp(10px, 3.600svh, 40px); font-size: clamp(18px, 2.900svh, 25px); line-height: 1.400; text-wrap: balance; opacity: 0; transition: opacity 2.600s ease-in-out; }
+@media (max-aspect-ratio: 3/4) { #ui .thanks { max-width: 58vw; margin-inline: auto; } } /* clear of the dark cliff */
+#ui .thanks.on { opacity: 1; animation: none; }
+
+#ui .quiet { padding: 0 22px; border-radius: 22px; background: #1d150e99; box-shadow: 0 0 0 1px #cdb98f59; color: var(--lime); font-size: 18px; white-space: nowrap; transition: background .2s, opacity 1s; }
+@media (hover: hover) { #ui .quiet:hover { background: #1d150ee6; } }
+.fin .skip { position: absolute; bottom: var(--pb); left: var(--pl); }
+.ends { position: absolute; bottom: calc(var(--pb) + max(2svh, 34px)); left: 0; right: 0; display: flex; justify-content: center; gap: 14px; transition: opacity 1.800s ease-in-out; }
+:is(.ends, #ui .skip):not(.on) { opacity: 0; visibility: hidden; }
+#ui .skip:not(.on) { transition: opacity .4s, visibility .4s; }
+
+@media (min-width: 901px) and (min-height: 481px) {
+  .path { --w: 14px; --gap: 6px; height: 19px; }
+  .count { font-size: 16px; }
+  .win .path { --w: 12px; --gap: 6px; height: 17px; }
+}
+
+/* ---- small and short screens ---- */
+@media (max-width: 760px) {
+  .pips { top: calc(var(--pt) + 60px); }
+}
+@media (max-width: 900px) and (min-height: 481px) { .toast { bottom: calc(var(--pb) + 66px); max-width: min(400px, 100% - 2 * var(--pad)); } }
+@media (max-width: 700px) and (min-height: 481px) {
+  .intro ol { grid-template-columns: 1fr; gap: 12px; }
+  .intro li { display: grid; grid-template-columns: min(36vw, 17svh, 150px) 1fr; align-items: center; gap: 18px; text-align: start; }
+  .art { width: 100%; margin: 2px; }
+  .intro li p { font-size: 18px; }
+  #ui .intro .cartouche { margin-top: 18px; }
+}
+@media (max-width: 760px) and (min-height: 481px) {
+  .win { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 12px; padding: 24px 18px 20px; }
+}
+@media (max-width: 480px) {
+  .name { font-size: 19px; }
+  .path { --w: 9px; --gap: 4px; }
+  .row { gap: 8px; }
+  .count { font-size: 14px; }
+  #ui .ico.wide[data-a=reset] { padding: 0; }
+  .ico[data-a=reset] span { display: none; }
+  dialog.slab { padding: 16px 16px 18px; }
+  .levels ol { gap: 10px 8px; }
+  #ui .stela { height: 108px; gap: 9px; }
+  .stela b { font-size: 30px; }
+  .stela span { --d: 10px; gap: 6px; }
+  #ui .win .cartouche { font-size: 19px; padding: 0 20px; }
+  #ui .win .plain { padding: 0 12px; }
+}
+@media (max-width: 345px) { .count span { display: none; } }
+@media (max-width: 360px) { .acts { gap: 0; } #ui .win .cartouche { font-size: 18px; padding: 0 15px; } }
+@media (max-height: 480px) {
+  :root { --sun-y: 17svh; --sun-d: 44px; }
+  .title { padding-top: calc(var(--sun-y) - var(--sun-d) * .6); }
+  #ui .title h1 { font-size: 62px; margin-top: 12px; }
+  .other { font-size: 18px; margin-top: 4px !important; }
+  #ui .tag { margin: 6px 0 12px; font-size: 17px; }
+  .go { flex-direction: row; }
+  .hud::before, .hud::after { height: 72px; }
+  .win { padding: 14px 20px; gap: 20px; }
+  .win .acts { gap: 0; }
+  .stars { --d: 30px; gap: 11px; }
+  .tally { gap: 13px; }
+  .name { font-size: 20px; }
+  #ui .where { gap: 11px; }
+  dialog.slab { padding: 12px 20px 16px; }
+  dialog.slab header { margin-bottom: 8px; }
+  #ui dialog.slab header h2 { font-size: 25px; }
+  dialog.levels { width: min(760px, 100vw - 2 * var(--pad) - 20px); }
+  dialog.intro { width: min(720px, 100vw - 2 * var(--pad) - 20px); }
+  .art { width: min(100%, 100svh - 232px); margin-bottom: 8px; }
+  .intro li p { font-size: 16px; line-height: 1.250; }
+  #ui .intro .cartouche { margin-top: 10px; min-height: 46px; font-size: 21px; }
+  .intro ol { gap: 16px; }
+  .levels ol { grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  #ui .stela { height: 116px; gap: 10px; }
+  .stela b { font-size: 30px; }
+  .stela span { --d: 11px; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ui *, #ui *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
+  #ui .wing, [data-screen] .win { transform: none; }
+  #ui:not(.ready) .title > :not(.emblem) { transform: none; }
+  #ui :is(.card, .thanks, .ends, .skip) { transition-duration: 1.200s !important; }
+  .fin .wing { transform: none; opacity: 1; }
+}
+@media (max-width: 720px) and (max-height: 480px) {
+  .win { gap: 14px; padding-inline: 16px; }
+  .stars { --d: 24px; gap: 8px; }
+  .win .path { --w: 8px; --gap: 4px; }
+  .win.last .acts { flex-direction: column-reverse; }
+  #ui .win h2 { font-size: 22px; }
+  .said p { font-size: 15px; }
+  #ui .win .cartouche { font-size: 18px; padding: 0 18px; }
+  #ui .win .plain { padding: 0 10px; font-size: 16px; }
+  .ico[data-a=reset] span { display: none; }
+  .toast { bottom: calc(var(--pb) + 50px); max-width: min(400px, 100vw - 40px); font-size: 15px; }
+}
