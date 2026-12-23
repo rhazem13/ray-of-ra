@@ -1,0 +1,20 @@
+{
+  "name": "ray-of-ra",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource/della-respira": "^5.3.1",
+    "@fontsource/el-messiri": "^5.3.1",
+    "@fontsource/reem-kufi": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

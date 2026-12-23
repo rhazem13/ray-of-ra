@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>tomb</title><link rel="icon" href="data:,"><style>html,body{margin:0;background:#050302;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { createTomb } from './src/tomb.js';
+const VIEWS = { play: { at: [0, .3, -.3], from: [0, 9.5, 7.5], half: 4.15 }, title: { at: [0, 1.7, -4], from: [0, 4.4, 7], half: 3.4 }, door: { at: [0, 1.5, -4.6], from: [0, 6.2, 6.2], half: 3.4 } };
+const q = new URLSearchParams(location.search), canvas = document.getElementById('c');
+const r = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x050302);
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .5, 80);
+const t0 = performance.now(), tomb = createTomb(THREE, { quality: q.get('q') || 'high', renderer: r, camera: cam, boards: [[7, 7]] }); scene.add(tomb.group); await tomb.ready; const build = performance.now() - t0;
+const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true }), comp = new EffectComposer(r, rt);
+comp.addPass(new RenderPass(scene, cam)); const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .38, .5, 1); comp.addPass(bloom); comp.addPass(new OutputPass());
+const pr = Math.min(devicePixelRatio, 2); r.setPixelRatio(pr); r.setSize(innerWidth, innerHeight, false); comp.setPixelRatio(pr); comp.setSize(innerWidth, innerHeight);
+function view(n) { if (n[0] === 'c' && n[1] === ',') { const a = n.split(',').slice(1).map(Number); cam.position.set(a[0], a[1], a[2]); cam.lookAt(a[3], a[4], a[5]); return; } const v = VIEWS[n], at = new THREE.Vector3(...v.at), d = new THREE.Vector3(...v.from).sub(at), need = v.half / (Math.tan(Math.PI / 9) * cam.aspect), L = Math.max(d.length(), need); cam.position.copy(at).addScaledVector(d.normalize(), L); cam.lookAt(at); }
+const fake = new THREE.Group(); fake.visible = false; scene.add(fake); // stand-in beam to judge contrast
+{ const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1) }); const s = (x1, z1, x2, z2) => { const l = Math.hypot(x2 - x1, z2 - z1), b = new THREE.Mesh(new THREE.BoxGeometry(l, .035, .035), m); b.position.set((x1 + x2) / 2, .62, (z1 + z2) / 2); b.rotation.y = -Math.atan2(z2 - z1, x2 - x1); fake.add(b); }; s(-2, 0, 1, 0); s(1, 0, 1, -2); s(1, -2, 3, -2); }
+let t = 0, prev = performance.now(), n = 0, acc = 0, ft = 0; view(q.get('v') || 'play');
+r.info.autoReset = false;
+r.setAnimationLoop(() => { const p = performance.now(), dt = (p - prev) / 1000; prev = p; t += dt; r.info.reset(); tomb.update(t, dt); comp.render(dt); acc += dt; if (++n === 60) { ft = acc / 60 * 1000; n = acc = 0; } });
+const level = (w, h, x, y) => tomb.setLevel({ w, h, items: [{ type: 'source', x, y }] }); level(7, 7, 1, 3);
+window.api = { tomb, view, level, fake, bloom, r, THREE, scene, info: () => ({ build: Math.round(build), ft: +ft.toFixed(2), calls: r.info.render.calls, tris: r.info.render.triangles, tex: r.info.memory.textures, geo: r.info.memory.geometries, px: [r.domElement.width, r.domElement.height] }),
+  gpu() { const gl = r.getContext(), px = new Uint8Array(4); const run = (k) => { const a = performance.now(); for (let i = 0; i < k; i++) { tomb.update(t, .016); comp.render(.016); } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - a) / k; }; run(5); return +run(60).toFixed(2); } };
+</script>

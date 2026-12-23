@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/style.css">
+<style>#scene{background:radial-gradient(ellipse 20vmin 30vmin at 50% 16%,#ffdc93,#c4832f 60%,#0000 75%),radial-gradient(ellipse 70vmin 45vmin at 50% 55%,#7a5426,#3a2512 60%,#0000),linear-gradient(#241509,#120a05)}</style></head>
+<body><canvas id="scene"></canvas>
+<script type="module">
+// Private preview. ?s=title|game|toast|win|win1|last|levels|intro|first&lang=ar|en   (first: the intro has not been seen yet; done: all levels solved)  ?s=finale&t=27&sky=night|dawn|gold|white runs the words of the ending from t (&hold: stop there)   Keys r l u c w d play sounds.
+import { createUI } from '/src/ui.js';
+import { createAudio } from '/src/audio.js';
+const q = new URLSearchParams(location.search), st = q.get('s') || 'title';
+if (q.get('lang')) localStorage.setItem('ra.lang', q.get('lang'));
+if (st === 'first') localStorage.removeItem('ra.intro'); else localStorage.setItem('ra.intro', '1');
+const mk = (i) => ({ par: 5, name: [{ ar: 'أول شعاع', en: 'First light' }, { ar: 'ممر الكوبرا الطويل', en: 'The cobra corridor' }][i % 2], items: [1, 2, 3].map(() => ({ type: 'target' })) });
+const log = (window.calls = []), audio = (window.audio = createAudio());
+addEventListener('pointerdown', () => audio.unlock());
+let n = 0;
+addEventListener('keydown', (e) => { audio.unlock(); ({ r: () => audio.rotate(), l: () => audio.lit(++n), u: () => audio.unlit(), c: () => audio.cobra(), w: () => audio.win(), d: () => audio.door() })[e.key]?.(); });
+const go = (i) => ui.showGame({ index: i, total: 8, level: mk(i), moves: 0, par: 5 });
+const ui = (window.ui = createUI({
+  onStart: () => { log.push('start'); go(0); }, onLevel: (i) => { log.push('level' + i); go(i); }, onReset: () => { log.push('reset'); ui.setMoves(0); },
+  onEnding: () => { log.push('ending'); film(0); }, onHint: () => log.push('hint'), onNext: () => { log.push('next'); go(1); }, onMute: (m) => { log.push('mute' + m); audio.setMuted(m); }, onLang: (l) => log.push(l),
+}));
+const SKY = { night: '#0b1030,#141a45 55%,#2a2750', dawn: '#1b2452,#5a4a78 40%,#d98a5c 78%,#f6c27a', gold: '#d99a4e,#f3c172 45%,#ffe2a0', white: '#fff4dc,#fff4dc' };
+function film(from, hold) {
+  let skip = 0; const t0 = performance.now(), t = () => Math.max(skip, from + (hold ? 0 : (performance.now() - t0) / 1000));
+  document.getElementById('scene').style.background = `linear-gradient(${SKY[q.get('sky') || 'night']})`;
+  const w = ui.finale({ onSkip: () => { log.push('skip'); skip = 54; }, onAgain: () => { log.push('again'); w.close(); go(0); }, onLevels: () => { log.push('levels'); w.close(); ui.showLevels(); } });
+  (function tick() { w.at(t()); if (log.at(-1) !== 'again' && log.at(-1) !== 'levels') requestAnimationFrame(tick); })();
+}
+ui.setLevels({ total: 8, stars: /done|finale/.test(st) ? [3, 2, 1, 3, 3, 2, 3, 3] : [3, 2, 1, 3] });
+ui.setLoading(1);
+if (/title|intro|first|done|finale/.test(st)) ui.showTitle();
+if (st === 'done') ui.showLevels();
+if (st === 'finale') film(+q.get('t') || 0, q.has('hold'));
+if (st === 'intro') document.querySelector('.title [data-a=how]').click();
+if (st === 'first') document.querySelector('[data-a=play]').click();
+if (st === 'levels') { ui.showTitle(); ui.showLevels({ total: 8, stars: [3, 2, 1, 3] }); }
+if (/game|toast|win|last/.test(st)) { go(st === 'game' ? 0 : st === 'last' ? 7 : 1); ui.setProgress(2, 3); }
+if (st === 'toast') { ui.setMoves(12); ui.toast({ ar: 'الكوبرا لازم تفضل في الضلمة. لو النور لمسها الباب مش هيفتح.', en: 'Keep the cobra in the dark. If light touches her the door stays shut.' }); }
+if (/win|last/.test(st)) { ui.setProgress(3, 3); ui.showWin({ moves: st === 'win' ? 5 : 11, par: 5, stars: st === 'win' ? 3 : 1, last: st === 'last' }); }
+</script></body></html>
