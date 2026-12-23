@@ -1,4 +1,4 @@
-// Board pieces and the light beam. See CONTRACT.md for the interface.
+// Board pieces and the light beam.
 import * as THREE from 'three';
 import * as Mat from './props-mat.js';
 import { BEAM_Y } from './tomb-kit.js';

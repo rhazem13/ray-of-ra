@@ -1,4 +1,4 @@
-// The tomb: architecture, light and air around the board. Interface in CONTRACT.md.
+// The tomb: architecture, light and air around the board.
 import * as THREE_NS from 'three';
 import * as fx from './tomb-fx.js';
 import { BEND, createGuardians } from './tomb-guard.js';
